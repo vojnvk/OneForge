@@ -44,7 +44,7 @@ pub use dependents::{
 };
 pub use oneclient_common::domain::{ContentType, GameLoader, HashAlgorithm, ProviderId};
 pub use provider::{PackageProvider, PackageProviderRegistry};
-pub use store::{LiveSync, LocalImportReport, PackageStore};
+pub use store::{LiveSync, LocalImportReport, PackageStore, cache_local_file};
 pub use types::*;
 pub use updates::{
     BrowserPackageUpdate, BrowserUpdateCheck, apply_browser_package_update,

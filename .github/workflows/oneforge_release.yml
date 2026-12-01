@@ -17,6 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: The release carries other people's mods, so the repository has to be private
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: mods-pack
+          path: mods-pack
+
       - name: Install Rust (stable)
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable branch @ 2026-07-16
         with:
@@ -33,7 +44,7 @@ jobs:
         run: |
           cargo build --release --locked --bin oneclient_app
           mkdir out
-          cp target/release/oneclient_app.exe out/OneForge.exe
+          python -I forge-port/bundle.py target/release/oneclient_app.exe mods-pack/pack out/OneForge.exe
           (cd out && sha256sum OneForge.exe > OneForge.exe.sha256)
 
       - name: Create the release

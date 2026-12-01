@@ -247,6 +247,14 @@ async fn start(
     {
         tracing::warn!(cluster_id, error = %err, "failed to install bundle content");
     }
+    let pack_args = match crate::game::forge_pack::apply(state, &cluster).await {
+        Ok(args) => args,
+        Err(err) => {
+            progress.finish();
+            stage(LaunchStage::Exited);
+            return Err(err);
+        }
+    };
     let cluster = match crate::clusters::auto_update_loader(state, &cluster).await {
         Ok(updated) => updated.unwrap_or(cluster),
         Err(err) => {
@@ -467,6 +475,13 @@ async fn start(
         updated,
     )?;
 
+    // The script installer keeps the same arguments in the profile
+    let profile_args = profile.launch_args.as_deref();
+    let profile_args = match pack_args {
+        Some(pack) if !custom_args.contains("-Docforge.dir=") => jvm_args_with(profile_args, Some(&pack)),
+        _ => custom_args.clone(),
+    };
+
     let mut jvm_args = arguments::java_arguments(
         arg_map.get(&ArgumentType::Jvm).map(Vec::as_slice),
         &natives,
@@ -476,7 +491,7 @@ async fn start(
         profile
             .mem_max
             .unwrap_or_else(oneclient_common::default_mem_max),
-        jvm_args_with(profile.launch_args.as_deref(), extra_jvm_arg),
+        jvm_args_with(Some(&profile_args), extra_jvm_arg),
         &java.os_arch,
         java.major,
     )?;

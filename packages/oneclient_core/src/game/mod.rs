@@ -2,6 +2,7 @@ mod analytics;
 mod error;
 pub mod fabric;
 mod folder_packs;
+pub mod forge_pack;
 mod game_options;
 pub mod gpu;
 mod heal;

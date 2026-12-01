@@ -1447,6 +1447,11 @@ pub async fn install_cluster_bundles(
         }
     })?;
 
+    if cluster.mc_version == "1.8.9" && loader == GameLoader::Forge && has_forge_pack() {
+        tracing::debug!(cluster_id, "the converted OneClient mods replace bundle content");
+        return Ok(());
+    }
+
     let archives = bundles
         .archives_for(ctx, &cluster.mc_version, loader)
         .await?;
@@ -1482,6 +1487,14 @@ pub async fn install_cluster_bundles(
     }
 
     Ok(())
+}
+
+/// Where the launcher unpacks the converted OneClient mods, in the data directory
+pub const FORGE_PACK_DIR: &str = "oneclient-forge";
+
+fn has_forge_pack() -> bool {
+    oneclient_common::paths::data_dir()
+        .is_ok_and(|dir| dir.join(FORGE_PACK_DIR).join("pack.id").is_file())
 }
 
 #[tracing::instrument(level = "debug", skip(ctx))]

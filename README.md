@@ -4,41 +4,28 @@ OneClient for Minecraft **1.8.9 on real Forge** (11.15.1.2318). **Injection frie
 
 An unofficial fork of [Polyfrost OneLauncher](https://github.com/Polyfrost/OneLauncher), not affiliated with Polyfrost or Mojang. Polyfrost ships the modern OneClient for 1.8.9 only on Fabric (Ornithe); this fork converts that mod set so it runs on Forge.
 
-There are two parts:
-
-| Part | What it is | Where |
-|---|---|---|
-| Launcher | OneLauncher that offers only 1.8.9 Forge | `OneForge.exe` in [Releases](../../releases) |
-| Conversion | scripts that turn your own OneClient Fabric mods into Forge ones | [`forge-port`](forge-port) |
-
-**The exe alone starts plain Forge.** The converted mods are other people's work, so they are not in this repository. You build them on your own PC.
-
-If your release has `OneForge-mods.zip` (private releases only), skip the building: start **1.8.9 Forge** once in `OneForge.exe`, close the game and the launcher, unpack the zip and run `install.bat`. Keep that zip private.
-
 ## Install
 
-You need Windows, a Microsoft account that owns Minecraft, and Python 3.
+You need Windows and a Microsoft account that owns Minecraft.
 
-1. Install the official [OneClient](https://polyfrost.org/projects/oneclient), sign in, and start **1.8.9 Fabric** once until the menu shows. This downloads the mods the conversion reads. Close the game and the launcher.
-2. Download `OneForge.exe` from Releases and start it. Start **1.8.9 Forge** once, then close the game.
-3. Add **MixinBooter 12.5** to the 1.8.9 Forge instance as `!mixinbooter-12.5.jar`, then start the game once more and close it.
-4. Build and install, with the game and launcher closed:
-   ```
-   cd forge-port
-   python -I build.py
-   python -I install.py
-   ```
-5. Start **1.8.9 Forge**.
+1. Download `OneForge.exe` from [Releases](../../releases) and run it. It is not signed, so SmartScreen may warn.
+2. Sign in and launch **1.8.9 Forge**. The game, Java and the mods install themselves.
 
-`install.py` turns off the other mods in that instance and sets its Java arguments. To go back, with the game closed: `python -I install.py undo`. It restores the instance as it was before the first install, so later mod changes there are lost.
+The exe carries the converted mods, which are other people's work, so **keep the repository and its releases private**. The source here does not contain them.
 
-### Česky
+The first launch turns off the other mods in that instance. Mods you add or turn on later stay on.
 
-1. Nainstaluj oficiální OneClient, přihlas se a jednou spusť **1.8.9 Fabric** až do menu.
-2. Stáhni `OneForge.exe` z Releases a jednou spusť **1.8.9 Forge**.
-3. Přidej do instance **MixinBooter 12.5** (`!mixinbooter-12.5.jar`) a spusť ji ještě jednou.
-4. Se zavřenou hrou i launcherem: `cd forge-port`, `python -I build.py`, `python -I install.py`.
-5. Spusť **1.8.9 Forge**. Zpět: `python -I install.py undo`.
+### Build the mods yourself
+
+Needed only to update the mods, and for a build without them. It needs Python 3 and the official [OneClient](https://polyfrost.org/projects/oneclient): start **1.8.9 Fabric** there once until the menu shows, start **1.8.9 Forge** once in OneForge with **MixinBooter 12.5** added as `!mixinbooter-12.5.jar`, close everything, then:
+
+```
+cd forge-port
+python -I build.py
+python -I install.py
+```
+
+`python -I install.py undo` restores the instance as it was before the first install; later mod changes there are lost. It only undoes what `install.py` did. `bundle.py` puts the result into an exe.
 
 ## What changed
 
@@ -68,21 +55,20 @@ This is compatibility only: nothing hides an overlay from a server. Follow the r
 - The menu still says "Fabric 1.8.9" under the player name. The launcher still carries the OneClient name and icon.
 - Installed modpacks and imports that are not 1.8.9 Forge are hidden and cannot be launched.
 - The conversion is tied to specific mod versions. After a OneClient mod update it may need changes in `forge-port/post`.
-- Multiplayer, and other Forge mods alongside it, are little tested. The whole conversion has run on one PC only.
+- Multiplayer, and other Forge mods alongside it, are little tested. Everything has run on one PC only; a clean PC is untested.
 
 **If it does not start**
 
 | Problem | Do this |
 |---|---|
-| `no jars in ...oneclient-forge` | run `build.py` and `install.py` |
-| `Add !mixinbooter-12.5.jar` | step 3 |
-| `build.py` fails in `collect.py` or `rename.py` | start 1.8.9 Fabric once in the official launcher (step 1) |
+| `no jars in ...oneclient-forge` | delete `%APPDATA%\Polyfrost\OneClient\oneclient-forge\pack.id` and launch again |
+| `build.py` fails in `collect.py` or `rename.py` | start 1.8.9 Fabric once in the official launcher |
 | the overlay reports another missing field | open an issue with the field name |
 | the game crashes | attach `%APPDATA%\Polyfrost\OneClient\clusters\1.8.9 Forge\cluster-output.log`, and remove personal data from it first |
 
 ## Building the launcher
 
-`cargo build --release --locked --bin oneclient_app`, or change `forge-port/VERSION` on `main` and GitHub Actions makes the release. The upstream workflows were removed because they publish Polyfrost's own packages.
+`cargo build --release --locked --bin oneclient_app` gives a launcher without the mods. Changing `forge-port/VERSION` on `main` makes GitHub Actions build the release; it takes the mods from the `mods-pack` branch and refuses to run while the repository is public. The upstream workflows were removed because they publish Polyfrost's own packages.
 
 ## License
 

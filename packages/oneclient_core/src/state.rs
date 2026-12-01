@@ -153,6 +153,11 @@ pub fn run_startup_tasks(state: &Arc<LauncherState>) {
             }
         };
 
+        // Before anything installs bundle content, which the pack replaces
+        if let Err(err) = crate::game::forge_pack::unpack().await {
+            tracing::error!("could not unpack the OneClient mods: {err:#}");
+        }
+
         crate::game::recover_sessions(&background).await;
         crate::game::split_dedicated_packs(&background).await;
         crate::bisect::resume_unfinished_bisects(&background).await;
