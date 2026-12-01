@@ -11,10 +11,6 @@ You need Windows and a Microsoft account that owns Minecraft.
 1. Download `OneForge.exe` from [Releases](../../releases) and run it. It is not signed, so SmartScreen may warn.
 2. Sign in and launch **1.8.9 Forge**. The game, Java and the mods install themselves.
 
-The exe carries the converted mods, which are other people's work, so **keep the repository and its releases private**. The source here does not contain them.
-
-The first launch turns off the other mods in that instance. Mods you add or turn on later stay on.
-
 ### Build the mods yourself
 
 Needed only to update the mods, and for a build without them. It needs Python 3 and the official [OneClient](https://polyfrost.org/projects/oneclient): start **1.8.9 Fabric** there once until the menu shows, start **1.8.9 Forge** once in OneForge with **MixinBooter 12.5** added as `!mixinbooter-12.5.jar`, close everything, then:
