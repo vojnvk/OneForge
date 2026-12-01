@@ -2,7 +2,7 @@
 
 - Other versions are hidden and cannot be launched. Nothing is deleted.
 - Self-update is off, so the official release does not replace it.
-- The exe is not signed, so Windows SmartScreen may warn. The SHA-256 is attached, and the exe is built by GitHub Actions from this tag.
+- The exe is not signed, so Windows SmartScreen may warn. The SHA-256 is attached, and the exe is built by GitHub Actions from this commit.
 
 **The exe alone starts plain Forge.** The converted OneClient mods are other people's work and are not included. Build them on your own PC with `forge-port` (see the README). The F9 account screen and the overlay compatibility are part of that build too.
 

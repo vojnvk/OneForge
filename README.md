@@ -82,7 +82,7 @@ This is compatibility only: nothing hides an overlay from a server. Follow the r
 
 ## Building the launcher
 
-`cargo build --release --locked --bin oneclient_app`, or push a `v*` tag and GitHub Actions makes the release. The upstream workflows were removed because they publish Polyfrost's own packages.
+`cargo build --release --locked --bin oneclient_app`, or change `forge-port/VERSION` on `main` and GitHub Actions makes the release. The upstream workflows were removed because they publish Polyfrost's own packages.
 
 ## License
 

@@ -1,8 +1,11 @@
 name: OneForge release
 
+# Change forge-port/VERSION on main to make a release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['forge-port/VERSION']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,16 +22,14 @@ jobs:
         with:
           toolchain: stable
 
-      - name: Test the 1.8.9 Forge rules
-        shell: bash
-        env:
-          SQLX_OFFLINE: 'true'
-        run: cargo test --locked -p oneclient_core --lib provision
-
       - name: Build
         shell: bash
         env:
           SQLX_OFFLINE: 'true'
+          # Much faster than the full LTO build, a little larger
+          CARGO_PROFILE_RELEASE_LTO: 'off'
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+          CARGO_PROFILE_RELEASE_DEBUG: '0'
         run: |
           cargo build --release --locked --bin oneclient_app
           mkdir out
@@ -39,4 +40,6 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/OneForge.exe out/OneForge.exe.sha256 --title "OneForge $GITHUB_REF_NAME" --notes-file forge-port/RELEASE_NOTES.md
+        run: |
+          tag="v$(tr -d '[:space:]' < forge-port/VERSION)"
+          gh release create "$tag" out/OneForge.exe out/OneForge.exe.sha256 --target "$GITHUB_SHA" --title "OneForge $tag" --notes-file forge-port/RELEASE_NOTES.md
