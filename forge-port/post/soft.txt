@@ -1,0 +1,3 @@
+org/polyfrost/crashpatch/mixin/Mixin_CatchCrashes#crashpatch$exitIfDying
+dev/rdh/cera/mixin/ItemRendererMixin#cera$emissiveQuad
+dev/rdh/argentum/mixin/core/world/ChunkCacheMixin#markLoaded

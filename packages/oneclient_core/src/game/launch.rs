@@ -64,6 +64,11 @@ pub async fn launch_cluster_with(
 ) -> LauncherResult<LaunchedGame> {
     tracing::info!(cluster_id, search_for_java, "launching cluster");
 
+    if !state.clusters.get(cluster_id).await?.is_offered() {
+        tracing::warn!(cluster_id, "cluster is not 1.8.9 Forge; refusing launch");
+        return Err(GameError::NotOffered.into());
+    }
+
     // Parallel clusters or not a cluster runs only once a second game would
     // share its directory and its slot in the process manager
     if state.games.is_active(cluster_id) {

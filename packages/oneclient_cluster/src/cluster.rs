@@ -96,7 +96,20 @@ mod serde_duration_secs {
     }
 }
 
+/// The one version and loader this build offers. Other clusters stay on disk
+/// and in the database but are neither listed nor launchable
+pub const ONLY_MC_VERSION: &str = "1.8.9";
+pub const ONLY_LOADER: GameLoader = GameLoader::Forge;
+
+pub fn is_offered(mc_version: &str, loader: GameLoader) -> bool {
+    mc_version == ONLY_MC_VERSION && loader == ONLY_LOADER
+}
+
 impl Cluster {
+    pub fn is_offered(&self) -> bool {
+        is_offered(&self.mc_version, self.mc_loader)
+    }
+
     pub fn default_name(&self) -> String {
         format!("{} {}", self.mc_version, self.mc_loader)
     }

@@ -246,7 +246,10 @@ async fn warm_home_art() {
         return;
     };
     let clusters = match state.clusters.list().await {
-        Ok(clusters) => clusters,
+        Ok(clusters) => clusters
+            .into_iter()
+            .filter(Cluster::is_offered)
+            .collect::<Vec<_>>(),
         Err(err) => {
             tracing::debug!("could not list clusters to warm home art: {err}");
             return;

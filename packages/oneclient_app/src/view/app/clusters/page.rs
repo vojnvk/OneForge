@@ -27,7 +27,6 @@ use crate::utils::{
     ClusterGroups, GridSelection, ReleaseLine, default_line, default_loader, default_version_key,
     format_duration, line_title, resolve_cluster, sort_clusters_for_home, split_clusters,
 };
-use crate::view::app::clusters::CreateInstanceModal;
 use crate::view::app::{launch_button_state, launch_syncing, use_shared_dir_taken};
 
 const PAGE_PADDING: Gaps = Gaps::new(12., 28., 28., 28.);
@@ -148,7 +147,6 @@ impl Component for Clusters {
     fn render(&self) -> impl IntoElement {
         let clusters_query = use_clusters();
         let active_id = use_active_cluster_id();
-        let show_create = use_state(|| false);
         let mut selected = use_state(|| None::<GridSelection>);
         let mut selected_cluster = use_state(|| None::<i64>);
         let mut filter = use_state(|| Filter::All);
@@ -173,7 +171,7 @@ impl Component for Clusters {
                 .overflow(Overflow::Clip)
                 .padding(PAGE_PADDING)
                 .spacing(24.)
-                .child(page_header(show_create))
+                .child(page_header())
                 .child(
                     rect()
                         .vertical()
@@ -185,8 +183,7 @@ impl Component for Clusters {
                                 .font_size(text_size(16.))
                                 .color(colors::fg_secondary()),
                         ),
-                )
-                .maybe_child(create_modal(show_create));
+                );
         }
 
         let active_cluster = active_id
@@ -415,7 +412,7 @@ impl Component for Clusters {
                             .height(Size::fill())
                             .content(Content::Flex)
                             .spacing(18.)
-                            .child(page_header(show_create))
+                            .child(page_header())
                             .child(toolbar(tabs, query, inline_search.then(|| filters.clone())))
                             .maybe_child((!inline_search).then(|| {
                                 rect()
@@ -481,14 +478,7 @@ impl Component for Clusters {
                     )
                     .child(sidebar),
             )
-            .maybe_child(create_modal(show_create))
     }
-}
-
-fn create_modal(mut show_create: State<bool>) -> Option<Element> {
-    show_create
-        .read()
-        .then(|| CreateInstanceModal::new(move |()| show_create.set(false)).into_element())
 }
 
 pub(crate) fn shown<'a>(
@@ -1001,7 +991,7 @@ fn play_button(
         .text(label)
 }
 
-fn page_header(mut show_create: State<bool>) -> impl IntoElement {
+fn page_header() -> impl IntoElement {
     rect()
         .horizontal()
         .width(Size::fill())
@@ -1026,13 +1016,6 @@ fn page_header(mut show_create: State<bool>) -> impl IntoElement {
                         .font_size(text_size(13.))
                         .color(colors::fg_secondary()),
                 ),
-        )
-        .child(
-            Button::new()
-                .primary()
-                .on_press(move |_| show_create.set(true))
-                .child(Icon::new(IconType::Plus).size(16.))
-                .text(t("oneclient.clusters.page.new_instance")),
         )
 }
 

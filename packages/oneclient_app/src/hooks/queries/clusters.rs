@@ -18,7 +18,9 @@ impl QueryCapability for ListClustersQuery {
 
     async fn run(&self, _keys: &Self::Keys) -> Result<Self::Ok, Self::Err> {
         let state = crate::launcher::state()?;
-        Ok(state.clusters.list().await?)
+        let mut clusters = state.clusters.list().await?;
+        clusters.retain(Cluster::is_offered);
+        Ok(clusters)
     }
 }
 

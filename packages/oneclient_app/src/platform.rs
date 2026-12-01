@@ -557,7 +557,7 @@ pub mod tray {
             };
             if let Some(cluster) = crate::utils::sort_clusters_for_home(clusters)
                 .into_iter()
-                .next()
+                .find(|cluster| cluster.is_offered())
             {
                 ipc::send(IpcCommand::Launch(cluster.folder_name));
             }

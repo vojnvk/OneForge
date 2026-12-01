@@ -1,0 +1,42 @@
+name: OneForge release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable branch @ 2026-07-16
+        with:
+          toolchain: stable
+
+      - name: Test the 1.8.9 Forge rules
+        shell: bash
+        env:
+          SQLX_OFFLINE: 'true'
+        run: cargo test --locked -p oneclient_core --lib provision
+
+      - name: Build
+        shell: bash
+        env:
+          SQLX_OFFLINE: 'true'
+        run: |
+          cargo build --release --locked --bin oneclient_app
+          mkdir out
+          cp target/release/oneclient_app.exe out/OneForge.exe
+          (cd out && sha256sum OneForge.exe > OneForge.exe.sha256)
+
+      - name: Create the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/OneForge.exe out/OneForge.exe.sha256 --title "OneForge $GITHUB_REF_NAME" --notes-file forge-port/RELEASE_NOTES.md

@@ -635,6 +635,15 @@ impl MutationCapability for ClusterMutation {
                 }
             }
             ClusterAction::CreateInstance {
+                mc_version,
+                mc_loader,
+                ..
+            } if !oneclient_core::clusters::is_offered(mc_version, *mc_loader) => {
+                Err(oneclient_content::ContentError::InvalidData {
+                    reason: oneclient_core::game::GameError::NotOffered.to_string(),
+                })
+            }
+            ClusterAction::CreateInstance {
                 kind,
                 name,
                 mc_version,

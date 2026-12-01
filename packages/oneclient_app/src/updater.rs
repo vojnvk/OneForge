@@ -120,8 +120,12 @@ pub fn simulate_manual_update_toast() {
     }
 }
 
+/// This build only offers 1.8.9 Forge; the official release would replace it
+/// and bring every other version back
+const SELF_UPDATE: bool = false;
+
 fn can_self_update() -> bool {
-    if cfg!(debug_assertions) {
+    if cfg!(debug_assertions) || !SELF_UPDATE {
         return false;
     }
 

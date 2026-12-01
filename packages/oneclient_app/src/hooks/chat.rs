@@ -405,7 +405,7 @@ async fn invite_candidates(game: InviteGame) -> Option<InviteClusters> {
 
         let mut ready = Vec::new();
         let mut unlinked = None;
-        for cluster in clusters {
+        for cluster in clusters.into_iter().filter(|cluster| cluster.is_offered()) {
             if !invite_join::cluster_matches(&game, &cluster.mc_version, cluster.mc_loader) {
                 continue;
             }

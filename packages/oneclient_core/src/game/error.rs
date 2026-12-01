@@ -24,6 +24,9 @@ pub enum GameError {
     #[error("processor main class not found for {0}")]
     ProcessorMainClass(String),
 
+    #[error("only Minecraft 1.8.9 with Forge can be launched")]
+    NotOffered,
+
     #[error("cluster {0} is already running")]
     AlreadyRunning(i64),
 

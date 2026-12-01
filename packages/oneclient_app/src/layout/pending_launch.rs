@@ -58,7 +58,7 @@ async fn launch_shortcut(actions: Actions, router: RouterContext, folder: String
     let Ok(state) = launcher::state() else { return };
 
     let found = match state.clusters.find_by_folder_name(&folder).await {
-        Ok(found) => found,
+        Ok(found) => found.filter(Cluster::is_offered),
         Err(err) => {
             tracing::error!(folder, "shortcut lookup failed: {err:#}");
             actions

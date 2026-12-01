@@ -1,0 +1,7 @@
+net/ornithemc/osl/resource/loader/impl/mixin/client/MinecraftMixin|Lnet/minecraft/client/gui/GuiIngame;|Lnet/minecraftforge/client/GuiIngameForge;
+dev/microcontrollers/betterscreens/mixin/GameRendererMixin|Lnet/minecraft/client/gui/GuiScreen;func_73863_a(IIF)V|Lnet/minecraftforge/client/ForgeHooksClient;drawScreen(Lnet/minecraft/client/gui/GuiScreen;IIF)V
+org/polyfrost/polyplus/mixin/client/lobby/MixinGameRenderer|Lnet/minecraft/client/gui/GuiScreen;func_73863_a(IIF)V|Lnet/minecraftforge/client/ForgeHooksClient;drawScreen(Lnet/minecraft/client/gui/GuiScreen;IIF)V
+org/polyfrost/polyplus/mixin/client/MixinScreenWatermark|Lnet/minecraft/client/gui/GuiScreen;func_73863_a(IIF)V|Lnet/minecraftforge/client/ForgeHooksClient;drawScreen(Lnet/minecraft/client/gui/GuiScreen;IIF)V
+org/polyfrost/polyweather/mixin/client/Mixin_FixWorldColors|func_72833_a|getSkyColorBody
+org/polyfrost/polyweather/mixin/client/Mixin_FixWorldColors|func_72971_b|getSunBrightnessBody
+org/polyfrost/polyweather/mixin/client/Mixin_FixWorldColors|func_72824_f|drawCloudsBody

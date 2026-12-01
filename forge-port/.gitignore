@@ -1,0 +1,22 @@
+# Downloaded tools and converted third-party mods: never commit these
+/tools/
+/boot/
+/extra/
+/extra-mods/
+/in/
+/ren/
+/j8/
+/j8log/
+/dist/
+/game/
+/core/out/
+/post/out/
+/post/pylonout/
+*.jar
+*.log
+*.args
+/game.pid
+/sel.json
+/problems.json
+/link.txt
+__pycache__/
